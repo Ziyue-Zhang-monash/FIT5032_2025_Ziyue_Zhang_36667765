@@ -5,6 +5,7 @@ import LoginView from '../views/LoginView.vue'
 import AccessDeniedView from '../views/AccessDeniedView.vue'
 import FirebaseSigninView from '../views/FirebaseSigninView.vue'
 import FirebaseRegisterView from '../views/FirebaseRegisterView.vue'
+import AddBookView from '../views/AddBookView.vue'
 import { isAuthenticated } from '../stores/auth'
 
 const router = createRouter({
@@ -40,6 +41,11 @@ const router = createRouter({
       path: '/FireRegister',
       name: 'FireRegister',
       component: FirebaseRegisterView
+    },
+    {
+      path: '/addbook',
+      name: 'AddBook',
+      component: AddBookView
     }
   ]
 })
