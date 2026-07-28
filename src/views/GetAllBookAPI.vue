@@ -6,19 +6,13 @@
 
 <script setup>
 import { onMounted, ref } from 'vue'
+import authorsData from '../assets/json/authors.json'
 
 const apiResponse = ref(null)
 
 const getAllBooks = async () => {
   try {
-    const response = await fetch('/src/assets/json/authors.json')
-
-    if (!response.ok) {
-      throw new Error(`HTTP error! status: ${response.status}`)
-    }
-
-    const authors = await response.json()
-    const books = authors.flatMap((author) =>
+    const books = authorsData.flatMap((author) =>
       author.famousWorks.map((book) => ({
         title: book.title,
         year: book.year,

@@ -6,6 +6,7 @@
 
 <script setup>
 import { onMounted, ref } from 'vue'
+import authorsData from '../assets/json/authors.json'
 
 const authors = ref([])
 const loading = ref(false)
@@ -27,14 +28,7 @@ const getApiData = async () => {
   error.value = null
 
   try {
-    const response = await fetch('/src/assets/json/authors.json')
-
-    if (!response.ok) {
-      throw new Error(`HTTP error! status: ${response.status}`)
-    }
-
-    const data = await response.json()
-    authors.value = data
+    authors.value = authorsData
     calculateStats()
 
     apiResponse.value = {
